@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Captcha • Demo Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Demo Portal</div>
+      <div class="nav-links"><a href="index.html">Home</a></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>Captcha Check</h1>
+      <p class="muted">Solve a simple problem to continue to the form.</p>
+    </header>
+
+    <section class="card">
+      <div id="msg" class="alert" style="display:none;"></div>
+      <p id="question" style="font-size:1.2rem;"></p>
+      <label for="answer">Your answer</label>
+      <input type="text" id="answer" placeholder="Type the result..." />
+      <div style="margin-top:1rem;">
+        <button class="primary" id="verify">Verify →</button>
+        <a href="index.html" style="margin-left:0.75rem;">Cancel</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const a = Math.floor(Math.random()*9)+1;
+    const b = Math.floor(Math.random()*9)+1;
+    document.getElementById('question').textContent = `What is ${a} + ${b}?`;
+    document.getElementById('verify').addEventListener('click', () => {
+      const v = Number(document.getElementById('answer').value.trim());
+      const msg = document.getElementById('msg');
+      if (v === a + b) {
+        window.location.href = 'form.html';
+      } else {
+        msg.className = 'alert error';
+        msg.style.display = 'block';
+        msg.textContent = 'Incorrect. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>

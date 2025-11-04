@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome • Demo Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Demo Portal</div>
+      <div class="nav-links"><a href="form.html">Form</a><a href="results.html">Results</a></div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Select how you want to enter</h1>
+      <p class="lead">Choose the path to reach the form: direct, captcha, login, or both.</p>
+      <div class="selector">
+        <select id="entry" class="big">
+          <option value="" selected disabled>-- Choose an option --</option>
+          <option value="direct">Go directly to the form</option>
+          <option value="captcha">Captcha before form</option>
+          <option value="login">Login before form</option>
+          <option value="both">Login + Captcha before form</option>
+        </select>
+        <button class="primary" id="go">Continue →</button>
+      </div>
+      <p class="muted small" style="margin-top:1rem;">This is a static site (GitHub Pages friendly).</p>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('go').addEventListener('click', () => {
+      const v = document.getElementById('entry').value;
+      if (!v) return alert('Please choose an option.');
+      if (v === 'direct') window.location.href = 'form.html';
+      if (v === 'captcha') window.location.href = 'captcha.html';
+      if (v === 'login') window.location.href = 'login.html';
+      if (v === 'both') window.location.href = 'login_captcha.html';
+    });
+  </script>
+</body>
+</html>

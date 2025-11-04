@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login • Demo Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Demo Portal</div>
+      <div class="nav-links"><a href="index.html">Home</a></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>Login Required</h1>
+      <p class="muted">Use <code>admin</code> as both username and password for demo.</p>
+    </header>
+
+    <section class="card">
+      <div id="msg" class="alert" style="display:none;"></div>
+      <label for="user">Username</label>
+      <input type="text" id="user" placeholder="Enter username" autocomplete="username"/>
+      <label for="pass">Password</label>
+      <input type="password" id="pass" placeholder="Enter password" autocomplete="current-password"/>
+      <div style="margin-top:1rem;">
+        <button class="primary" id="login">Login →</button>
+        <a href="index.html" style="margin-left:0.75rem;">Cancel</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('login').addEventListener('click', () => {
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value.trim();
+      const msg = document.getElementById('msg');
+      if (u === 'admin' && p === 'admin') {
+        window.location.href = 'form.html';
+      } else {
+        msg.className = 'alert error';
+        msg.style.display = 'block';
+        msg.textContent = 'Invalid credentials. Hint: admin/admin';
+      }
+    });
+  </script>
+</body>
+</html>

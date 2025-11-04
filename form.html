@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form • Demo Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Demo Portal</div>
+      <div class="nav-links"><a href="index.html">Home</a><a href="results.html">Results</a></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>Submit a Query</h1>
+      <p class="muted">Fill the form and you'll be redirected to a results page with download links.</p>
+    </header>
+
+    <section class="card">
+      <form action="results.html" method="GET" id="query-form">
+        <fieldset>
+          <legend class="muted">Choose your options</legend>
+
+          <label for="column">Select a column</label>
+          <select id="column" name="column" required>
+            <option value="" disabled selected>-- Pick a column --</option>
+            <option value="amount">Amount</option>
+            <option value="quantity">Quantity</option>
+            <option value="date">Date</option>
+            <option value="category">Category</option>
+          </select>
+
+          <div class="field">
+            <span class="label">Aggregation</span>
+            <label class="inline">
+              <input type="radio" name="agg" value="sum" required/> Sum
+            </label>
+            <label class="inline">
+              <input type="radio" name="agg" value="avg"/> Average
+            </label>
+            <label class="inline">
+              <input type="radio" name="agg" value="count"/> Count
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="label">Include options</span>
+            <label class="inline"><input type="checkbox" name="include_outliers" value="1"/> Include outliers</label>
+            <label class="inline"><input type="checkbox" name="include_nulls" value="1"/> Include nulls</label>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="start">Start date</label>
+              <input type="date" id="start" name="start" placeholder="YYYY-MM-DD" required/>
+            </div>
+            <div>
+              <label for="end">End date</label>
+              <input type="date" id="end" name="end" placeholder="YYYY-MM-DD" required/>
+            </div>
+          </div>
+
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" name="notes" placeholder="Any notes..." />
+
+          <button type="submit" class="primary">Submit</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <footer class="muted" style="margin-top:1rem;">© 2025 Demo</footer>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      flatpickr("#start", { dateFormat: "Y-m-d", altInput: true, altFormat: "F j, Y", allowInput: true });
+      flatpickr("#end", { dateFormat: "Y-m-d", altInput: true, altFormat: "F j, Y", allowInput: true });
+    });
+  </script>
+</body>
+</html>

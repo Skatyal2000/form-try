@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login + Captcha • Demo Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Demo Portal</div>
+      <div class="nav-links"><a href="index.html">Home</a></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>Login & Captcha</h1>
+      <p class="muted">Login (admin/admin) and then solve a captcha to continue.</p>
+    </header>
+
+    <section class="card">
+      <div id="msg" class="alert" style="display:none;"></div>
+      <label for="user">Username</label>
+      <input type="text" id="user" placeholder="Enter username"/>
+      <label for="pass">Password</label>
+      <input type="password" id="pass" placeholder="Enter password"/>
+
+      <div id="captchaBox" style="display:none; margin-top:1rem;">
+        <hr style="border-color:transparent; margin:1rem 0;">
+        <p id="question" style="font-size:1.2rem;"></p>
+        <label for="answer">Your answer</label>
+        <input type="text" id="answer" placeholder="Type the result..." />
+      </div>
+
+      <div style="margin-top:1rem;">
+        <button class="primary" id="next">Continue →</button>
+        <a href="index.html" style="margin-left:0.75rem;">Cancel</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let stage = 0;
+    let a = 0, b = 0;
+    const msg = document.getElementById('msg');
+    const box = document.getElementById('captchaBox');
+
+    function showError(t) {
+      msg.className = 'alert error';
+      msg.style.display = 'block';
+      msg.textContent = t;
+    }
+
+    function clearMsg() { msg.style.display = 'none'; }
+
+    document.getElementById('next').addEventListener('click', () => {
+      clearMsg();
+      if (stage === 0) {
+        const u = document.getElementById('user').value.trim();
+        const p = document.getElementById('pass').value.trim();
+        if (u === 'admin' && p === 'admin') {
+          stage = 1;
+          a = Math.floor(Math.random()*9)+1;
+          b = Math.floor(Math.random()*9)+1;
+          document.getElementById('question').textContent = `What is ${a} + ${b}?`;
+          box.style.display = 'block';
+          document.getElementById('next').textContent = 'Verify →';
+        } else {
+          showError('Invalid credentials. Hint: admin/admin');
+        }
+      } else if (stage === 1) {
+        const v = Number(document.getElementById('answer').value.trim());
+        if (v === a + b) {
+          window.location.href = 'form.html';
+        } else {
+          showError('Incorrect captcha. Try again.');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

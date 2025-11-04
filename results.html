@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Results & Downloads • Demo Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Demo Portal</div>
+      <div class="nav-links"><a href="index.html">Home</a><a href="form.html">Form</a></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>Results</h1>
+      <p class="muted">Your selections appear below. Downloads are ready.</p>
+    </header>
+
+    <section class="card">
+      <section id="summary"></section>
+      <hr/>
+
+      <section>
+        <h2>Downloads</h2>
+        <p><a href="assets/sample.pdf" download>📄 Download PDF</a></p>
+        <p><a href="assets/data.csv" download>🗃️ Download data (CSV)</a></p>
+        <p class="muted small">Tip: Replace these files in <code>/assets</code> with your real outputs later.</p>
+      </section>
+
+      <p><a href="form.html">← Back to form</a></p>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const summary = document.getElementById('summary');
+
+    function fmt(key) {
+      return key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    if ([...params.keys()].length === 0) {
+      summary.innerHTML = '<p class="muted">No parameters provided. Go back and submit the form.</p>';
+    } else {
+      let html = '<h2>Your Selections</h2><ul>';
+      for (const [k, v] of params.entries()) {
+        html += `<li><strong>${fmt(k)}</strong>: ${v || '(empty)'}</li>`;
+      }
+      html += '</ul>';
+      summary.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
