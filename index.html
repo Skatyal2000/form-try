@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Form → Results Demo</title>
   <link rel="stylesheet" href="style.css"/>
+  <!-- Flatpickr date picker -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 </head>
 <body>
   <header class="container">
@@ -80,5 +84,18 @@
   </main>
 
   <footer class="container muted">© 2025 Demo</footer>
+  <script>
+  // Enable Flatpickr on the two date inputs
+  flatpickr("#start", {
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "F j, Y"
+  });
+  flatpickr("#end", {
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "F j, Y"
+  });
+  </script>
 </body>
 </html>
