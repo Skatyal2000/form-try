@@ -1,0 +1,6 @@
+
+id,column,value,date
+1,amount,123.45,2025-01-01
+2,quantity,17,2025-01-05
+3,category,widgets,2025-02-10
+4,amount,42.00,2025-03-15

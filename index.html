@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form → Results Demo</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="container">
+    <h1>Demo: Submit a Form & Download Files</h1>
+    <p class="muted">Static site ready for GitHub Pages.</p>
+  </header>
+
+  <main class="container card">
+    <form action="results.html" method="GET" id="query-form">
+      <fieldset>
+        <legend>Choose your options</legend>
+
+        <!-- Select a column -->
+        <label for="column">Select a column</label>
+        <select id="column" name="column" required>
+          <option value="" disabled selected>-- Pick a column --</option>
+          <option value="amount">Amount</option>
+          <option value="quantity">Quantity</option>
+          <option value="date">Date</option>
+          <option value="category">Category</option>
+        </select>
+
+        <!-- Radio buttons example -->
+        <div class="field">
+          <span class="label">Aggregation</span>
+          <label class="inline">
+            <input type="radio" name="agg" value="sum" required/>
+            Sum
+          </label>
+          <label class="inline">
+            <input type="radio" name="agg" value="avg"/>
+            Average
+          </label>
+          <label class="inline">
+            <input type="radio" name="agg" value="count"/>
+            Count
+          </label>
+        </div>
+
+        <!-- Checkboxes example -->
+        <div class="field">
+          <span class="label">Include options</span>
+          <label class="inline">
+            <input type="checkbox" name="include_outliers" value="1"/>
+            Include outliers
+          </label>
+          <label class="inline">
+            <input type="checkbox" name="include_nulls" value="1"/>
+            Include nulls
+          </label>
+        </div>
+
+        <!-- Date range -->
+        <div class="grid-2">
+          <div>
+            <label for="start">Start date</label>
+            <input type="date" id="start" name="start" required/>
+          </div>
+          <div>
+            <label for="end">End date</label>
+            <input type="date" id="end" name="end" required/>
+          </div>
+        </div>
+
+        <!-- Extra text input -->
+        <label for="notes">Notes (optional)</label>
+        <input type="text" id="notes" name="notes" placeholder="Any notes..." />
+
+        <button type="submit">Submit</button>
+      </fieldset>
+    </form>
+  </main>
+
+  <footer class="container muted">© 2025 Demo</footer>
+</body>
+</html>
